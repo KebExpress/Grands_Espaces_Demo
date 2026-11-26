@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -296,6 +297,7 @@
              avec les prêts en cours. -->
         <div id="itemsCalendarCard" class="bg-white border border-slate-200 rounded-xl p-3">
           <div class="flex items-center justify-between mb-2 gap-2">
+            <button type="button" onclick="togglePanel('itemsCalendarCard')" id="panelToggle-itemsCalendarCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
             <div class="flex items-center gap-1 min-w-0">
               <button type="button" onclick="dayTimelineShift(-1)" title="Jour précédent" class="px-2 py-0.5 border border-slate-300 rounded text-slate-600 hover:bg-slate-50 shrink-0">◀</button>
               <button type="button" onclick="openDayTimelinePicker()" title="Choisir une date" class="font-bold text-sm text-left hover:underline truncate min-w-0">
@@ -304,7 +306,6 @@
               <button type="button" onclick="dayTimelineShift(1)" title="Jour suivant" class="px-2 py-0.5 border border-slate-300 rounded text-slate-600 hover:bg-slate-50 shrink-0">▶</button>
               <input type="date" id="itemsDayTimelinePicker" onchange="dayTimelineGoToPicked()" class="sr-only" tabindex="-1">
             </div>
-            <button type="button" onclick="togglePanel('itemsCalendarCard')" id="panelToggle-itemsCalendarCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
           </div>
           <div id="panelBody-itemsCalendarCard">
             <div id="itemsDayTimeline" class="space-y-0.5"></div>
@@ -388,8 +389,8 @@
         <div id="financesSummary" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
         <div class="bg-white border border-slate-200 rounded-xl p-3">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <h4 class="font-bold text-sm">⚠ Révisions à venir (30 jours) ou dépassées</h4>
             <button type="button" onclick="togglePanel('financesRevisionCard')" id="panelToggle-financesRevisionCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
+            <h4 class="font-bold text-sm">⚠ Révisions à venir (30 jours) ou dépassées</h4>
           </div>
           <div id="panelBody-financesRevisionCard">
             <div id="financesRevisionList" class="space-y-2 text-xs"></div>
@@ -460,8 +461,8 @@
         <div id="itemsCreatePane" hidden class="space-y-6">
         <div id="addItemCard" class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-sm">Ajouter du matériel</h4>
             <button type="button" onclick="togglePanel('addItemCard')" id="panelToggle-addItemCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
+            <h4 class="font-bold text-sm">Ajouter du matériel</h4>
           </div>
           <div id="panelBody-addItemCard" class="space-y-3">
           <div class="grid grid-cols-2 gap-2 text-xs">
@@ -520,8 +521,8 @@
 
         <div id="packsManageCard" hidden class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-sm">📦 Packs prédéfinis</h4>
             <button type="button" onclick="togglePanel('packsManageCard')" id="panelToggle-packsManageCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
+            <h4 class="font-bold text-sm">📦 Packs prédéfinis</h4>
           </div>
           <div id="panelBody-packsManageCard" class="space-y-3">
           <p class="text-[11px] text-slate-500">Composez un pack en choisissant, dans la liste, la voile, la sellette, le secours et le casque précis qui le composent (laissez « Aucun(e) » pour un pack sans cet élément). Le ou les accessoires restent toujours au libre choix du client, quel que soit le pack. Choisir une sellette associée à un ensemble (voir ci-dessus) présélectionne automatiquement son secours. Si le matériel voulu n'existe pas encore, choisissez « ➕ Nouveau… » dans la liste pour l'enregistrer sans quitter ce formulaire.</p>
@@ -564,8 +565,8 @@
       <div id="adminUsersPage" hidden class="space-y-6">
         <div id="addUserCard" hidden class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-sm">Ajouter un moniteur ou un administrateur</h4>
             <button type="button" onclick="togglePanel('addUserCard')" id="panelToggle-addUserCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
+            <h4 class="font-bold text-sm">Ajouter un moniteur ou un administrateur</h4>
           </div>
           <div id="panelBody-addUserCard" class="space-y-3">
           <div class="grid grid-cols-2 gap-2 text-xs">
@@ -584,8 +585,8 @@
         </div>
         <div id="inviteCard" hidden class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-sm">🔗 Lien d'invitation pour les moniteurs</h4>
             <button type="button" onclick="togglePanel('inviteCard')" id="panelToggle-inviteCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
+            <h4 class="font-bold text-sm">🔗 Lien d'invitation pour les moniteurs</h4>
           </div>
           <div id="panelBody-inviteCard" class="space-y-3">
           <p class="text-[11px] text-slate-500">Générez un lien, envoyez-le par WhatsApp ou par mail : chaque moniteur crée lui-même son compte (identifiant + mot de passe). Vous êtes prévenu par mail à chaque inscription et pouvez bloquer un compte ou révoquer le lien à tout moment.</p>
@@ -617,8 +618,8 @@
       <div id="adminPlanningPage" hidden class="space-y-3">
         <div id="planningCalendarCard" class="bg-white border border-slate-200 rounded-xl p-3">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-sm">📅 Calendrier mensuel</h4>
             <button type="button" onclick="togglePanel('planningCalendarCard')" id="panelToggle-planningCalendarCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
+            <h4 class="font-bold text-sm">📅 Calendrier mensuel</h4>
           </div>
           <div id="panelBody-planningCalendarCard">
           <div class="flex items-center justify-between mb-2">
@@ -2402,8 +2403,8 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     const collapsed = panelCollapsed(id);
     return `<div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
       <div class="flex items-center justify-between gap-2">
-        <h4 class="font-bold text-sm text-slate-700">${titleHtml}</h4>
         ${panelToggleBtnState(id, collapsed)}
+        <h4 class="font-bold text-sm text-slate-700">${titleHtml}</h4>
       </div>
       <div id="panelBody-${id}" ${collapsed ? "hidden" : ""}>${bodyHtml}</div>
     </div>`;
@@ -2452,9 +2453,9 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     if (!titleEl) titleEl = Array.from(card.children).find(c => c.tagName === "P" && c.classList.contains("font-bold"));
     const header = document.createElement("div");
     header.className = "flex items-center justify-between gap-2";
+    header.appendChild(htmlToNode(panelToggleBtn(id)));
     if (titleEl) header.appendChild(titleEl);
     else { const h = document.createElement("h4"); h.className = "font-bold text-sm"; h.textContent = "Détails"; header.appendChild(h); }
-    header.appendChild(htmlToNode(panelToggleBtn(id)));
     const body = document.createElement("div");
     body.id = "panelBody-" + id;
     Array.from(card.childNodes).forEach(node => body.appendChild(node));
@@ -7272,13 +7273,24 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
       // pas cette colonne) — retrouvé via l'email, avec la même possibilité de l'ajouter après coup.
       ["Téléphone", clientPhoneCellByEmail(h.email, h.person)],
       ["Effectué par", esc(h.by || "Le client lui-même (ou non renseigné pour cette ligne antérieure à cette fonction)")],
-      ["Date", esc(when)],
-      ["Remarque", esc(h.note || "—")]
+      ["Date", esc(when)]
     ];
-    $("historyDetailBody").innerHTML = rowsHtml.map(([k, v]) => `
-      <div class="flex justify-between gap-3 py-1 border-b border-slate-100 last:border-0">
+    const rowsHtmlJoined = rowsHtml.map(([k, v]) => `
+      <div class="flex justify-between gap-3 py-1 border-b border-slate-100">
         <span class="text-slate-400 shrink-0">${esc(k)}</span><span class="font-bold text-right break-words">${v}</span>
       </div>`).join("");
+    // Remarque : une modification de fiche équipement (voir describeItemEditDiff) liste chaque
+    // champ changé ("Marque : Ozone → Advance") séparé par " ; " — affiché en liste à puces pour
+    // rester lisible ; toute autre remarque reste du texte simple.
+    const noteParts = (h.note || "").split(" ; ").filter(Boolean);
+    const noteHtml = noteParts.length > 1
+      ? `<ul class="list-disc pl-4 space-y-0.5 text-left font-normal">${noteParts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`
+      : esc(h.note || "—");
+    $("historyDetailBody").innerHTML = rowsHtmlJoined + `
+      <div class="py-1">
+        <div class="text-slate-400 mb-1">Remarque</div>
+        <div class="font-bold break-words">${noteHtml}</div>
+      </div>`;
     openModal("historyDetailModal");
   }
 
@@ -8004,10 +8016,44 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
 
   let editingItemId = null;
 
+  // Libellés humains de chaque champ modifiable depuis editItemModal (voir describeItemEditDiff).
+  const ITEM_EDIT_FIELD_LABELS = {
+    type: "Type", shelf: "Étagère", brand: "Marque", model: "Modèle", sn: "Numéro de série",
+    en: "Norme EN", categorie: "Catégorie", pretConstructeur: "Prêt constructeur",
+    ptvMin: "PTV mini", ptvMax: "PTV maxi", hours: "Heures de vol", flights: "Nombre de vols",
+    dateMiseEnService: "Date de mise en service", taille: "Taille", poids: "Poids (kg)",
+    prixAchat: "Prix d'achat", coefVente: "Coefficient de vente", couleur: "Couleur",
+    subtype: "Sous-type", prixHeureVol: "Prix / heure de vol", salePriceManual: "Prix de vente manuel",
+    revisionMonths: "Révision (mois)", revisionHours: "Révision (heures)",
+    pairedSecoursId: "Parachute de secours associé"
+  };
+  // Affiche une valeur de champ pour l'historique : vide -> "—", booléen -> Oui/Non, parachute de
+  // secours associé -> libellé de l'article plutôt que son identifiant technique.
+  function formatItemEditFieldValue(key, value) {
+    if (value === "" || value === null || value === undefined) return "—";
+    if (key === "pretConstructeur") return value ? "Oui" : "Non";
+    if (key === "pairedSecoursId") { const it = appData.items[value]; return it ? itemLabel(it) : value; }
+    return String(value);
+  }
+  // Compare l'article avant/après modification (editItemModal) et décrit chaque champ ayant
+  // réellement changé ("Marque : Ozone → Advance"), pour que la ligne d'historique correspondante
+  // porte la totalité de ce qui a été modifié, pas une mention générique sans détail.
+  function describeItemEditDiff(before, after) {
+    if (!before) return "Fiche équipement modifiée.";
+    const changes = Object.keys(ITEM_EDIT_FIELD_LABELS)
+      .filter(key => String(before[key] ?? "") !== String(after[key] ?? ""))
+      .map(key => `${ITEM_EDIT_FIELD_LABELS[key]} : ${formatItemEditFieldValue(key, before[key])} → ${formatItemEditFieldValue(key, after[key])}`);
+    return changes.length ? changes.join(" ; ") : "Fiche équipement enregistrée sans changement de valeur.";
+  }
+
+  // Photo de l'article juste avant modification (voir saveEditedItem) : permet de ne tracer dans
+  // l'historique que ce qui a réellement changé, champ par champ, plutôt qu'une ligne générique.
+  let editingItemSnapshot = null;
   function openEditItemModal(id) {
     const item = appData.items[id];
     if (!item) return;
     editingItemId = id;
+    editingItemSnapshot = JSON.parse(JSON.stringify(item));
     $("editItemType").value = item.type;
     $("editItemShelf").value = item.shelf;
     setBrandSelect("editItemBrand", item.brand);
@@ -8126,7 +8172,9 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     item.revisionHours = (rh !== "" && !isNaN(Number(rh)) && Number(rh) >= 0) ? Number(rh) : "";
     item.pairedSecoursId = item.type === "Sellette" ? $("editItemPairedSecours").value : "";
 
-    addHistory("Modification matériel", item, "", "", "Fiche équipement modifiée.");
+    const editNote = describeItemEditDiff(editingItemSnapshot, item);
+    addHistory("Modification matériel", item, "", "", editNote);
+    editingItemSnapshot = null;
     closeModal("editItemModal");
     const brandAdded = rememberBrand(brand);
     const ok = await persist(brandAdded ? ["items", "settings", "history"] : ["items", "history"]);
@@ -12277,7 +12325,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
   /* ------------------------------------------------------------------ */
   // Numéro de version de CE fichier : les applications déjà installées comparent ce numéro
   // à celui du fichier en ligne et se mettent à jour d'elles-mêmes (voir checkForAppUpdate).
-  const APP_VERSION = "2026-11-18.183";
+  const APP_VERSION = "2026-11-26.184";
   // Affichage du numéro de version : V99, puis V1.00 (build 100), V1.01 (build 101)… à partir de 100.
   function vLabel(n) { n = Number(n) || 0; return n >= 100 ? "V" + (n / 100).toFixed(2) : "V" + n; }
   { const vb = document.getElementById("appVersionBadge"); if (vb) vb.textContent = vLabel(APP_VERSION.split(".").pop()); }
@@ -12291,6 +12339,15 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
   // aud : "all" (tout le monde) ou "staff" (moniteur, gestionnaire, administrateur).
   // go : action proposée pour essayer tout de suite.
   const CHANGELOG = [
+    { v: 184, title: "Bouton de réduction à gauche, et détail complet des modifications dans l'Historique", aud: "staff", items: [
+      { icon: "◀", t: "Le bouton ▾/▸ de réduction des sous-fenêtres passe à gauche", steps: [
+        "Dans tous les onglets, le petit bouton qui replie/déplie une sous-fenêtre (formulaire, calendrier, statistiques…) est maintenant placé à gauche de son en-tête, plutôt qu'à droite."
+      ] },
+      { icon: "📝", t: "L'Historique détaille maintenant chaque modification de fiche équipement", steps: [
+        "Quand une fiche équipement est modifiée (Matériel → ✎), la ligne d'historique correspondante liste désormais chaque champ réellement changé, avec l'ancienne et la nouvelle valeur (par exemple « Marque : Ozone → Advance »), au lieu d'une simple mention « Fiche modifiée ».",
+        "Dans la fenêtre de détail d'une ligne d'historique, cette liste de changements s'affiche à puces pour rester lisible."
+      ] }
+    ] },
     { v: 176, title: "Format d'étiquette personnalisable pour l'impression des QR codes (planches du commerce)", aud: "staff", items: [
       { icon: "⚙️", t: "Le bouton « Format » dans Imprimer les QR codes", steps: [
         "Dans la fenêtre d'impression des QR codes, un bouton « ⚙️ Format » permet de choisir entre le format interne (A4, 24 QR codes/page) et une planche d'étiquettes du commerce, par exemple une planche Avery 65 × 38,5 mm à 10 étiquettes/planche A5 (marges 8 mm latérales, 14 mm en haut), proposée en préréglage.",
@@ -13469,3 +13526,5 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
   </script>
 </body>
 </html>
+
+</body></html>
