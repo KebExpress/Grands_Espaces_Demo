@@ -390,7 +390,7 @@
         <div class="bg-white border border-slate-200 rounded-xl p-3">
           <div class="flex items-center justify-between gap-2 mb-2">
             <button type="button" onclick="togglePanel('financesRevisionCard')" id="panelToggle-financesRevisionCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
-            <h4 class="font-bold text-sm">⚠ Révisions à venir (30 jours) ou dépassées</h4>
+            <h4 onclick="togglePanel('financesRevisionCard')" class="font-bold text-sm flex-1 text-center cursor-pointer">⚠ Révisions à venir (30 jours) ou dépassées</h4>
           </div>
           <div id="panelBody-financesRevisionCard">
             <div id="financesRevisionList" class="space-y-2 text-xs"></div>
@@ -462,7 +462,7 @@
         <div id="addItemCard" class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="togglePanel('addItemCard')" id="panelToggle-addItemCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
-            <h4 class="font-bold text-sm">Ajouter du matériel</h4>
+            <h4 onclick="togglePanel('addItemCard')" class="font-bold text-sm flex-1 text-center cursor-pointer">Ajouter du matériel</h4>
           </div>
           <div id="panelBody-addItemCard" class="space-y-3">
           <div class="grid grid-cols-2 gap-2 text-xs">
@@ -522,7 +522,7 @@
         <div id="packsManageCard" hidden class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="togglePanel('packsManageCard')" id="panelToggle-packsManageCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
-            <h4 class="font-bold text-sm">📦 Packs prédéfinis</h4>
+            <h4 onclick="togglePanel('packsManageCard')" class="font-bold text-sm flex-1 text-center cursor-pointer">📦 Packs prédéfinis</h4>
           </div>
           <div id="panelBody-packsManageCard" class="space-y-3">
           <p class="text-[11px] text-slate-500">Composez un pack en choisissant, dans la liste, la voile, la sellette, le secours et le casque précis qui le composent (laissez « Aucun(e) » pour un pack sans cet élément). Le ou les accessoires restent toujours au libre choix du client, quel que soit le pack. Choisir une sellette associée à un ensemble (voir ci-dessus) présélectionne automatiquement son secours. Si le matériel voulu n'existe pas encore, choisissez « ➕ Nouveau… » dans la liste pour l'enregistrer sans quitter ce formulaire.</p>
@@ -566,7 +566,7 @@
         <div id="addUserCard" hidden class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="togglePanel('addUserCard')" id="panelToggle-addUserCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
-            <h4 class="font-bold text-sm">Ajouter un moniteur ou un administrateur</h4>
+            <h4 onclick="togglePanel('addUserCard')" class="font-bold text-sm flex-1 text-center cursor-pointer">Ajouter un moniteur ou un administrateur</h4>
           </div>
           <div id="panelBody-addUserCard" class="space-y-3">
           <div class="grid grid-cols-2 gap-2 text-xs">
@@ -586,7 +586,7 @@
         <div id="inviteCard" hidden class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="togglePanel('inviteCard')" id="panelToggle-inviteCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
-            <h4 class="font-bold text-sm">🔗 Lien d'invitation pour les moniteurs</h4>
+            <h4 onclick="togglePanel('inviteCard')" class="font-bold text-sm flex-1 text-center cursor-pointer">🔗 Lien d'invitation pour les moniteurs</h4>
           </div>
           <div id="panelBody-inviteCard" class="space-y-3">
           <p class="text-[11px] text-slate-500">Générez un lien, envoyez-le par WhatsApp ou par mail : chaque moniteur crée lui-même son compte (identifiant + mot de passe). Vous êtes prévenu par mail à chaque inscription et pouvez bloquer un compte ou révoquer le lien à tout moment.</p>
@@ -619,7 +619,7 @@
         <div id="planningCalendarCard" class="bg-white border border-slate-200 rounded-xl p-3">
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="togglePanel('planningCalendarCard')" id="panelToggle-planningCalendarCard" title="Réduire / déplier" class="px-2 py-0.5 border border-slate-300 rounded text-slate-500 hover:bg-slate-50 shrink-0">▾</button>
-            <h4 class="font-bold text-sm">📅 Calendrier mensuel</h4>
+            <h4 onclick="togglePanel('planningCalendarCard')" class="font-bold text-sm flex-1 text-center cursor-pointer">📅 Calendrier mensuel</h4>
           </div>
           <div id="panelBody-planningCalendarCard">
           <div class="flex items-center justify-between mb-2">
@@ -739,6 +739,16 @@
           </label>
           <p class="text-[10px] text-slate-500">Ajoute l'onglet « 🔁 Location longue durée » (abonnements et forfaits). Désactivée, cette partie n'apparaît nulle part et rien d'autre dans l'application n'est modifié : les prêts, essais et locations journalière/hebdomadaire fonctionnent exactement comme avant.</p>
           <p id="settingsSubscriptionsStatus" class="text-[10px] text-slate-400"></p>
+        </div>
+
+        <div id="settingsCatalogSyncCard" class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+          <h4 class="font-bold text-sm">🔄 Comparaison boutique en ligne / KebLoc</h4>
+          <label class="flex items-start gap-2 text-[11px] font-bold text-slate-600 bg-slate-50 p-2 rounded cursor-pointer">
+            <input type="checkbox" id="settingsCatalogSyncEnabled" onchange="saveCatalogSyncEnabledSetting()" class="mt-0.5">
+            <span>Activer la comparaison hebdomadaire automatique (texte, stock, prix) entre la boutique en ligne et le stock KebLoc</span>
+          </label>
+          <p class="text-[10px] text-slate-500">Désactivée, aucune comparaison n'est effectuée : la carte « 🔄 Écarts boutique en ligne / KebLoc » de l'onglet Alertes disparaît et aucun email de récap n'est envoyé.</p>
+          <p id="settingsCatalogSyncStatus" class="text-[10px] text-slate-400"></p>
         </div>
 
         <div id="settingsTariffCard" class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
@@ -1461,6 +1471,30 @@
       <div class="flex justify-end gap-2">
         <button onclick="closeModal('sellItemModal')" class="px-4 py-2 border border-slate-300 rounded text-xs">Annuler</button>
         <button onclick="confirmSellItem()" class="px-4 py-2 bg-green-700 text-white font-bold rounded text-xs">Confirmer la vente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL : triple vérification avant suppression définitive d'un équipement (ne pas confondre
+       avec une vente — bouton 🏷 — ou un changement d'affectation/étagère — bouton ✎). -->
+  <div id="deleteItemConfirmModal" hidden class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onclick="backdropClose(event, 'deleteItemConfirmModal')">
+    <div class="bg-white w-full max-w-sm rounded-xl p-5 space-y-3 shadow-xl">
+      <h3 class="font-bold text-lg text-rose-700">⚠ Confirmer la suppression définitive</h3>
+      <p id="deleteItemLabel" class="text-xs text-slate-500 font-bold"></p>
+      <div class="bg-amber-50 border border-amber-200 rounded-lg p-2 text-[11px] text-amber-800 space-y-1">
+        <p>Cette action est <strong>définitive</strong> et efface la fiche équipement (l'historique garde une trace, mais le matériel ne sera plus listé).</p>
+        <p>Ce n'est <strong>pas</strong> la bonne action si le matériel a été <strong>vendu</strong> (utilisez 🏷 Vendre, qui l'archive) ou s'il change simplement de <strong>rayon/affectation</strong> (utilisez ✎ Modifier).</p>
+      </div>
+      <label class="flex items-start gap-2 text-xs">
+        <input type="checkbox" id="deleteItemConfirmCheck" onchange="updateDeleteItemButtonState()" class="mt-0.5">
+        <span>Je confirme qu'il ne s'agit ni d'une vente, ni d'un changement d'affectation : c'est bien une suppression définitive de la fiche.</span>
+      </label>
+      <label class="text-[11px] text-slate-500 block">Tapez <strong>SUPPRIMER</strong> pour confirmer
+        <input type="text" id="deleteItemConfirmText" oninput="updateDeleteItemButtonState()" class="w-full p-2 border border-slate-300 rounded uppercase" placeholder="SUPPRIMER">
+      </label>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('deleteItemConfirmModal')" class="px-4 py-2 border border-slate-300 rounded text-xs">Annuler</button>
+        <button id="deleteItemConfirmBtn" disabled onclick="confirmDeleteItem()" class="px-4 py-2 bg-rose-600 text-white font-bold rounded text-xs opacity-40 cursor-not-allowed">Supprimer définitivement</button>
       </div>
     </div>
   </div>
@@ -2328,7 +2362,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
   /*  ÉTAT                                                               */
   /* ------------------------------------------------------------------ */
 
-  let appData = { users: {}, clients: {}, items: {}, history: {}, settings: {}, planning: {}, archives: {}, packs: {}, stock: {}, subscriptions: {}, subscriptionPayments: {}, forfaits: {}, forfaitUsages: {} };
+  let appData = { users: {}, clients: {}, items: {}, history: {}, settings: {}, planning: {}, archives: {}, packs: {}, stock: {}, subscriptions: {}, subscriptionPayments: {}, forfaits: {}, forfaitUsages: {}, catalogAlerts: {} };
   let currentRole = "client";
   let currentUser = null;
   let currentUserMode = "item";
@@ -2404,7 +2438,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     return `<div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
       <div class="flex items-center justify-between gap-2">
         ${panelToggleBtnState(id, collapsed)}
-        <h4 class="font-bold text-sm text-slate-700">${titleHtml}</h4>
+        <h4 onclick="togglePanel('${id}')" class="font-bold text-sm text-slate-700 flex-1 text-center cursor-pointer">${titleHtml}</h4>
       </div>
       <div id="panelBody-${id}" ${collapsed ? "hidden" : ""}>${bodyHtml}</div>
     </div>`;
@@ -2454,8 +2488,10 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     const header = document.createElement("div");
     header.className = "flex items-center justify-between gap-2";
     header.appendChild(htmlToNode(panelToggleBtn(id)));
-    if (titleEl) header.appendChild(titleEl);
-    else { const h = document.createElement("h4"); h.className = "font-bold text-sm"; h.textContent = "Détails"; header.appendChild(h); }
+    if (!titleEl) { titleEl = document.createElement("h4"); titleEl.className = "font-bold text-sm"; titleEl.textContent = "Détails"; }
+    titleEl.classList.add("flex-1", "text-center", "cursor-pointer");
+    titleEl.addEventListener("click", () => togglePanel(id));
+    header.appendChild(titleEl);
     const body = document.createElement("div");
     body.id = "panelBody-" + id;
     Array.from(card.childNodes).forEach(node => body.appendChild(node));
@@ -3239,6 +3275,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
       appData.subscriptionPayments = parsed.subscriptionPayments || {};
       appData.forfaits = parsed.forfaits || {};
       appData.forfaitUsages = parsed.forfaitUsages || {};
+      appData.catalogAlerts = parsed.catalogAlerts || {};
       return Object.keys(appData.items).length > 0;
     } catch (e) { return false; }
   }
@@ -3350,12 +3387,12 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
 
     // Repli : ancien script.
     const items = await fetchSheet("items");
-    const [users, clients, history, settings, planning, archives, packs, stock, subscriptions, subscriptionPayments, forfaits, forfaitUsages] = await Promise.all([
+    const [users, clients, history, settings, planning, archives, packs, stock, subscriptions, subscriptionPayments, forfaits, forfaitUsages, catalogAlerts] = await Promise.all([
       fetchSheetOptional("users"), fetchSheetOptional("clients"), fetchSheetOptional("history"),
       fetchSheetOptional("settings"), fetchSheetOptional("planning"), fetchSheetOptional("archives"), fetchSheetOptional("packs"), fetchSheetOptional("stock"),
-      fetchSheetOptional("subscriptions"), fetchSheetOptional("subscriptionPayments"), fetchSheetOptional("forfaits"), fetchSheetOptional("forfaitUsages")
+      fetchSheetOptional("subscriptions"), fetchSheetOptional("subscriptionPayments"), fetchSheetOptional("forfaits"), fetchSheetOptional("forfaitUsages"), fetchSheetOptional("catalogAlerts")
     ]);
-    return { items, users, clients, history, settings, planning, archives, packs, stock, subscriptions, subscriptionPayments, forfaits, forfaitUsages };
+    return { items, users, clients, history, settings, planning, archives, packs, stock, subscriptions, subscriptionPayments, forfaits, forfaitUsages, catalogAlerts };
   }
 
   async function fetchSheet(name) {
@@ -3433,11 +3470,11 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
       // (le chargement ne laisse plus l'écran vide pendant plusieurs secondes).
       if (loadLocalCache()) renderAll();
     }
-    const snapshot = silent ? JSON.stringify([appData.items, appData.users, appData.clients, appData.history, appData.settings, appData.planning, appData.archives, appData.packs, appData.stock, appData.subscriptions, appData.subscriptionPayments, appData.forfaits, appData.forfaitUsages]) : "";
+    const snapshot = silent ? JSON.stringify([appData.items, appData.users, appData.clients, appData.history, appData.settings, appData.planning, appData.archives, appData.packs, appData.stock, appData.subscriptions, appData.subscriptionPayments, appData.forfaits, appData.forfaitUsages, appData.catalogAlerts]) : "";
     try {
       // Lecture complète demandée sans cache serveur (actualisation manuelle ou de
       // sécurité) ; sinon le cache serveur est utilisé tant que les données n'ont pas changé.
-      const { items, users, clients, history, settings, planning, archives, packs, stock, subscriptions, subscriptionPayments, forfaits, forfaitUsages } = await fetchBundle(!silent || silentFresh);
+      const { items, users, clients, history, settings, planning, archives, packs, stock, subscriptions, subscriptionPayments, forfaits, forfaitUsages, catalogAlerts } = await fetchBundle(!silent || silentFresh);
 
       // Une action de l'utilisateur a démarré pendant la lecture : on jette cette lecture.
       if (silent && busy) return;
@@ -3454,6 +3491,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
       if (!missingSheets.includes("subscriptionPayments")) appData.subscriptionPayments = indexBy(subscriptionPayments || []);
       if (!missingSheets.includes("forfaits")) appData.forfaits = indexBy(forfaits || []);
       if (!missingSheets.includes("forfaitUsages")) appData.forfaitUsages = indexBy(forfaitUsages || []);
+      if (!missingSheets.includes("catalogAlerts")) appData.catalogAlerts = indexBy(catalogAlerts || []);
 
       online = true;
       syncLost = false;
@@ -3461,7 +3499,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
       setSync("☁️ Connecté");
       lastFullRefresh = Date.now();
       if (silent) {
-        const unchanged = snapshot === JSON.stringify([appData.items, appData.users, appData.clients, appData.history, appData.settings, appData.planning, appData.archives, appData.packs, appData.stock, appData.subscriptions, appData.subscriptionPayments, appData.forfaits, appData.forfaitUsages]);
+        const unchanged = snapshot === JSON.stringify([appData.items, appData.users, appData.clients, appData.history, appData.settings, appData.planning, appData.archives, appData.packs, appData.stock, appData.subscriptions, appData.subscriptionPayments, appData.forfaits, appData.forfaitUsages, appData.catalogAlerts]);
         if (unchanged) return;
         saveLocalCache();
         renderAll();
@@ -6437,16 +6475,40 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     renderAll();
   }
 
+  // Carte « Écarts boutique en ligne / KebLoc » : alimentée une fois par semaine par une
+  // comparaison automatique (texte, stock, prix) entre la boutique Shopify et le stock KebLoc,
+  // en dehors de l'application (onglet « catalogAlerts »). Visible seulement du personnel, et
+  // seulement s'il y a au moins un écart — la liste se vide d'elle-même la semaine où l'écart
+  // n'est plus détecté (remplacement complet de l'onglet à chaque passage).
+  const CATALOG_ALERT_FIELD_LABEL = { prix: "💶 Prix", stock: "📦 Stock", description: "📝 Texte / description" };
+  function renderCatalogAlertsCard() {
+    if (!isStaffViewer() || !catalogSyncEnabled()) return "";
+    const alerts = Object.values(appData.catalogAlerts || {});
+    if (!alerts.length) return "";
+    const rowsHtml = alerts.map(a => `
+      <div class="flex justify-between items-start gap-2 py-1.5 border-b border-slate-100 last:border-0">
+        <div>
+          <p class="font-bold">${esc(a.brand || "")} ${esc(a.model || "")}${a.size ? ` — ${esc(a.size)}` : ""}</p>
+          <p class="text-slate-500">${CATALOG_ALERT_FIELD_LABEL[a.field] || esc(a.field || "")} : ${esc(a.note || "")}</p>
+        </div>
+        <span class="text-slate-400 text-[11px] shrink-0">${a.detectedAt ? esc(formatFrDate(a.detectedAt)) : ""}</span>
+      </div>`).join("");
+    return collapsibleCard("catalogAlertsCard",
+      `🔄 Écarts boutique en ligne / KebLoc <span class="text-slate-400 font-normal">(${alerts.length})</span>`,
+      `<p class="text-slate-500 mb-2">Comparaison automatique, une fois par semaine, entre la boutique en ligne et le stock KebLoc (texte, stock, prix).</p>${rowsHtml}`);
+  }
+
   function renderAlerts() {
     const box = $("alertsList");
     if (!box) return;
     show("itemsPaymentNote", isStaffViewer() && !missingSheets.includes("items") && !!(sheetHeaders.items && sheetHeaders.items.length) && !sheetHeaders.items.includes("payment"));
     show("itemsPoidsNote", isStaffViewer() && !missingSheets.includes("items") && !!(sheetHeaders.items && sheetHeaders.items.length) && !sheetHeaders.items.includes("poids"));
     show("historyByNote", isStaffViewer() && !missingSheets.includes("history") && !!(sheetHeaders.history && sheetHeaders.history.length) && !sheetHeaders.history.includes("by"));
+    const catalogAlertsHtml = renderCatalogAlertsCard();
     const rented = Object.values(appData.items).filter(i => i.status === "Loué");
 
     if (!rented.length) {
-      box.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-slate-500">
+      box.innerHTML = catalogAlertsHtml + `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-slate-500">
         Aucun prêt en cours. Tout le matériel est en rayon.</div>`;
       return;
     }
@@ -6458,7 +6520,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     });
 
     const thresholdHours = getMailSettings().thresholdHours;
-    box.innerHTML = Object.values(groups).map(list => {
+    box.innerHTML = catalogAlertsHtml + Object.values(groups).map(list => {
       const first = list[0];
       // Emprunt du personnel : en retard seulement après une semaine.
       const isMoniteur = false;
@@ -6686,7 +6748,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
               ${(canManageItems && i.status === "Disponible") ? `<button onclick="markItemUnavailable('${esc(i.id)}')" title="Rendre indisponible" class="px-2 py-1 border border-amber-300 text-amber-700 rounded hover:bg-amber-50">🚫</button>` : ""}
               ${(canManageItems && i.status === "Indisponible") ? `<button onclick="markItemAvailable('${esc(i.id)}')" title="Remettre disponible" class="px-2 py-1 border border-emerald-300 text-emerald-700 rounded hover:bg-emerald-50">✅</button>` : ""}
               ${(canManageItems && canUse("archives") && canSeeFinances() && i.status === "Disponible") ? `<button onclick="openSellItemModal('${esc(i.id)}')" title="Vendre (archiver)" class="px-2 py-1 border border-sky-300 text-sky-700 rounded hover:bg-sky-50">💰</button>` : ""}
-              ${(canManageItems && i.status !== "Loué") ? `<button onclick="deleteItem('${esc(i.id)}')" title="Supprimer" class="px-2 py-1 border border-rose-300 text-rose-600 rounded hover:bg-rose-50">✕</button>` : ""}
+              ${(canManageItems && i.status !== "Loué") ? `<button onclick="openDeleteItemModal('${esc(i.id)}')" title="Supprimer" class="px-2 py-1 border border-rose-300 text-rose-600 rounded hover:bg-rose-50">✕</button>` : ""}
               ${(canSelfLoan() && i.status === "Disponible" && !restrictedLocked) ? `<button onclick="instructorBorrowItem('${esc(i.id)}')" title="Emprunter ce matériel pour moi" class="px-2 py-1 border border-emerald-300 text-emerald-700 rounded hover:bg-emerald-50">🪂 Emprunter</button>` : ""}
               ${((currentRole === "instructor" || canManageItems) && i.status === "Disponible" && !restrictedLocked) ? `<button onclick="openThirdPartyBorrowModal('${esc(i.id)}','qr')" title="Faire scanner un QR code à une personne tierce (elle remplit elle-même le formulaire)" class="px-2 py-1 border border-purple-300 text-purple-700 rounded hover:bg-purple-50">🎯 Prêt tiers</button>` : ""}
               ${((currentRole === "instructor" || canManageItems) && canUseThirdPartyForm() && i.status === "Disponible" && !restrictedLocked) ? `<button onclick="openThirdPartyBorrowModal('${esc(i.id)}','form')" title="Prêter à une personne tierce en saisissant le formulaire à sa place (24 h maximum)" class="px-2 py-1 border border-indigo-300 text-indigo-700 rounded hover:bg-indigo-50">✍️ Prêt moniteur</button>` : ""}
@@ -7403,16 +7465,42 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     renderAll();
   }
 
-  async function deleteItem(id) {
+  // Suppression définitive d'un équipement : passe par une triple vérification (voir
+  // deleteItemConfirmModal) pour éviter toute confusion avec une vente (🏷) ou un simple
+  // changement d'affectation/étagère (✎) — (1) lecture de l'avertissement, (2) case à cocher
+  // explicite, (3) saisie du mot « SUPPRIMER » — avant que le bouton final ne s'active.
+  let deletingItemId = null;
+  function openDeleteItemModal(id) {
     if (busy) return;
     if (!canUse("items")) { toast("Action non autorisée.", "error"); return; }
     const item = appData.items[id];
     if (!item) return;
     if (item.status === "Loué") { toast("Impossible de supprimer un équipement prêté.", "error"); return; }
-    if (!confirm(`Supprimer définitivement ${itemLabel(item)} ?`)) return;
+    deletingItemId = id;
+    $("deleteItemLabel").textContent = itemLabel(item);
+    $("deleteItemConfirmCheck").checked = false;
+    $("deleteItemConfirmText").value = "";
+    updateDeleteItemButtonState();
+    openModal("deleteItemConfirmModal");
+  }
+  function updateDeleteItemButtonState() {
+    const ok = $("deleteItemConfirmCheck").checked && $("deleteItemConfirmText").value.trim().toUpperCase() === "SUPPRIMER";
+    $("deleteItemConfirmBtn").disabled = !ok;
+    $("deleteItemConfirmBtn").classList.toggle("opacity-40", !ok);
+    $("deleteItemConfirmBtn").classList.toggle("cursor-not-allowed", !ok);
+  }
+  async function confirmDeleteItem() {
+    if (busy) return;
+    const id = deletingItemId;
+    const item = id ? appData.items[id] : null;
+    if (!item) { closeModal("deleteItemConfirmModal"); return; }
+    if (!$("deleteItemConfirmCheck").checked || $("deleteItemConfirmText").value.trim().toUpperCase() !== "SUPPRIMER") return;
+    if (item.status === "Loué") { toast("Impossible de supprimer un équipement prêté.", "error"); closeModal("deleteItemConfirmModal"); return; }
+    closeModal("deleteItemConfirmModal");
 
     addGenericHistory("Suppression matériel", itemLabel(item), "", "", "Équipement supprimé définitivement.");
     delete appData.items[id];
+    deletingItemId = null;
     const ok = await persist(["items", "history"]);
     toast(ok ? "Équipement supprimé." : "Suppression enregistrée localement (hors ligne).");
     renderAll();
@@ -8613,12 +8701,14 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     const fullSettings = canUse("settings");
     show("settingsLongTermRentalCard", fullSettings);
     show("settingsSubscriptionsCard", fullSettings);
+    show("settingsCatalogSyncCard", fullSettings);
     show("settingsTariffCard", fullSettings);
     show("settingsContractCard", fullSettings);
     show("settingsLegalNoticeCard", fullSettings);
     show("settingsMailCard", fullSettings);
     $("settingsLongTermRentalEnabled").checked = isLongTermRentalEnabled();
     if ($("settingsSubscriptionsEnabled")) $("settingsSubscriptionsEnabled").checked = longTermSubscriptionsEnabled();
+    if ($("settingsCatalogSyncEnabled")) $("settingsCatalogSyncEnabled").checked = catalogSyncEnabled();
     TARIFF_CATS_ESSAI.forEach(cat => { if ($("settingsEssaiAmount_" + cat)) $("settingsEssaiAmount_" + cat).value = getSetting("essaiAmount_" + cat, "") || ""; });
     TARIFF_CATS_LOCATION.forEach(cat => { if ($("settingsLocationAmount_" + cat)) $("settingsLocationAmount_" + cat).value = getSetting("locationAmount_" + cat, "") || ""; });
     TARIFF_CATS_LOCATION.forEach(cat => { if ($("settingsAbonnementAmount_" + cat)) $("settingsAbonnementAmount_" + cat).value = getSetting("abonnementAmount_" + cat, "") || ""; });
@@ -8782,6 +8872,36 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     const enabled = $("settingsSubscriptionsEnabled").checked;
     setSetting("subscriptionsEnabled", enabled ? "true" : "false");
     addGenericHistory("Modification réglages", "Location longue durée", "", "", enabled ? "Activée (abonnements + forfaits)." : "Désactivée.");
+    const ok = await persist(["settings", "history"]);
+    toast(ok ? "Réglage enregistré." : "Réglage enregistré localement (hors ligne).");
+    if (statusEl) {
+      statusEl.textContent = ok
+        ? `✅ Enregistré dans la base de données — ${enabled ? "activée" : "désactivée"}.`
+        : `⚠️ Hors ligne : ce changement n'est pour l'instant que sur cet appareil, il n'a pas atteint le tableur. Rechargez la page une fois reconnecté pour vérifier.`;
+    }
+    renderAll();
+  }
+
+  // Active/désactive la comparaison hebdomadaire automatique boutique en ligne / KebLoc (voir
+  // CATALOG_SYNC_HELP côté Code.gs et la tâche planifiée qui l'exécute). Activée par défaut
+  // (c'est l'état dans lequel la fonctionnalité a été livrée) ; la tâche planifiée lit ce même
+  // réglage avant de lancer la comparaison, donc la désactiver ici l'arrête vraiment, pas
+  // seulement dans l'affichage.
+  function catalogSyncEnabled() {
+    return getSetting("catalogSyncEnabled", "true") === "true";
+  }
+  async function saveCatalogSyncEnabledSetting() {
+    const statusEl = $("settingsCatalogSyncStatus");
+    if (busy) return;
+    if (!canUse("settings")) {
+      toast("Action non autorisée.", "error");
+      if (statusEl) statusEl.textContent = "";
+      $("settingsCatalogSyncEnabled").checked = catalogSyncEnabled();
+      return;
+    }
+    const enabled = $("settingsCatalogSyncEnabled").checked;
+    setSetting("catalogSyncEnabled", enabled ? "true" : "false");
+    addGenericHistory("Modification réglages", "Comparaison boutique en ligne / KebLoc", "", "", enabled ? "Activée." : "Désactivée.");
     const ok = await persist(["settings", "history"]);
     toast(ok ? "Réglage enregistré." : "Réglage enregistré localement (hors ligne).");
     if (statusEl) {
@@ -12325,7 +12445,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
   /* ------------------------------------------------------------------ */
   // Numéro de version de CE fichier : les applications déjà installées comparent ce numéro
   // à celui du fichier en ligne et se mettent à jour d'elles-mêmes (voir checkForAppUpdate).
-  const APP_VERSION = "2026-11-26.184";
+  const APP_VERSION = "2026-12-04.186";
   // Affichage du numéro de version : V99, puis V1.00 (build 100), V1.01 (build 101)… à partir de 100.
   function vLabel(n) { n = Number(n) || 0; return n >= 100 ? "V" + (n / 100).toFixed(2) : "V" + n; }
   { const vb = document.getElementById("appVersionBadge"); if (vb) vb.textContent = vLabel(APP_VERSION.split(".").pop()); }
@@ -12339,6 +12459,25 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
   // aud : "all" (tout le monde) ou "staff" (moniteur, gestionnaire, administrateur).
   // go : action proposée pour essayer tout de suite.
   const CHANGELOG = [
+    { v: 186, title: "Interrupteur pour la comparaison catalogue, intitulés cliquables, suppression sécurisée", aud: "staff", items: [
+      { icon: "🔄", t: "Réglages › activer/désactiver la comparaison boutique en ligne / KebLoc", steps: [
+        "Un interrupteur dans Réglages permet d'activer ou de désactiver la comparaison hebdomadaire automatique (texte, stock, prix) introduite la semaine dernière. Désactivée, la carte d'alertes disparaît et aucun email n'est envoyé."
+      ] },
+      { icon: "🖱️", t: "Les intitulés des sous-fenêtres sont maintenant cliquables et centrés", steps: [
+        "Cliquer sur le titre d'une sous-fenêtre (Réglages, Finances, et tous les autres onglets) replie/déplie désormais le panneau, en plus du bouton ▾/▸ existant (qui reste à sa place).",
+        "Le texte du titre est centré dans l'en-tête."
+      ] },
+      { icon: "⚠", t: "Suppression de matériel : triple vérification", steps: [
+        "Supprimer définitivement une fiche équipement (✕) ouvre désormais une fenêtre de confirmation rappelant que ce n'est ni une vente (🏷 Vendre) ni un changement d'affectation (✎ Modifier), à valider en cochant une case puis en tapant « SUPPRIMER »."
+      ] }
+    ] },
+    { v: 185, title: "Comparaison hebdomadaire boutique en ligne / stock KebLoc", aud: "staff", items: [
+      { icon: "🔄", t: "Alertes « Écarts boutique en ligne / KebLoc »", steps: [
+        "Une fois par semaine, une comparaison automatique vérifie que la désignation, le stock et le prix public du matériel vendu correspondent entre la boutique en ligne et le stock KebLoc.",
+        "Chaque écart trouvé (texte, stock ou prix) apparaît dans une nouvelle carte « 🔄 Écarts boutique en ligne / KebLoc » en haut de l'onglet Alertes, et un email de récapitulatif est envoyé à l'adresse d'alerte.",
+        "Un écart qui n'est plus détecté une semaine disparaît automatiquement de la liste au passage suivant."
+      ] }
+    ] },
     { v: 184, title: "Bouton de réduction à gauche, et détail complet des modifications dans l'Historique", aud: "staff", items: [
       { icon: "◀", t: "Le bouton ▾/▸ de réduction des sous-fenêtres passe à gauche", steps: [
         "Dans tous les onglets, le petit bouton qui replie/déplie une sous-fenêtre (formulaire, calendrier, statistiques…) est maintenant placé à gauche de son en-tête, plutôt qu'à droite."
