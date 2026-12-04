@@ -123,9 +123,8 @@
         <button id="btnFaq" onclick="openFaqModal()" hidden title="Aide : guide d'utilisation pour le personnel" class="text-[10px] bg-yellow-400 text-green-950 font-bold px-2 py-1 rounded">❓ Aide</button>
         <div class="flex gap-1 bg-green-950 p-1 rounded-lg text-xs font-semibold">
           <button onclick="requestRoleAccess('client')" id="btnRoleClient" class="px-3 py-1.5 rounded-md transition bg-green-700">👤 Client</button>
-          <button onclick="requestRoleAccess('instructor')" id="btnRoleInstructor" class="px-3 py-1.5 rounded-md transition hover:bg-green-800">🪂 Moniteur</button>
           <button onclick="logout()" id="btnLogout" hidden title="Se déconnecter" class="px-3 py-1.5 rounded-md transition bg-rose-700 hover:bg-rose-600">⏻ Déconnexion</button>
-          <button onclick="requestRoleAccess('staff')" id="btnRoleStaff" title="Connexion administrateur / gestionnaire" class="px-3 py-1.5 rounded-md transition hover:bg-green-800">🔑 Connexion</button>
+          <button onclick="requestRoleAccess('staff')" id="btnRoleStaff" title="Connexion moniteur, gestionnaire ou administrateur" class="px-3 py-1.5 rounded-md transition hover:bg-green-800">🔑 Connexion</button>
         </div>
       </div>
     </div>
@@ -3942,17 +3941,14 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
   function requestRoleAccess(role) {
     if (role === "client") { const wasStaff = !!currentUser; currentUser = null; clearSession(); switchRole("client"); if (wasStaff) purgePrivilegedData(); return; }
 
-    // Déjà connecté avec des droits suffisants pour l'espace demandé :
-    // bascule directe sans redemander le mot de passe.
-    const already = currentUser && (
-      currentUser.role === "admin" ||
-      (role === "instructor" && currentUser.role === "instructor") ||
-      (role === "staff" && currentUser.role === "manager")
-    );
-    if (already) { switchRole(currentUser.role === "admin" ? "admin" : currentUser.role); return; }
+    // Déjà connecté (moniteur, gestionnaire ou administrateur, peu importe lequel,
+    // la connexion ne distingue plus ces trois profils) : bascule directe sans
+    // redemander le mot de passe.
+    const already = currentUser && (currentUser.role === "admin" || currentUser.role === "manager" || currentUser.role === "instructor");
+    if (already) { switchRole(currentUser.role); return; }
 
     pendingRole = role;
-    $("loginTitle").textContent = role === "staff" ? "Connexion" : "Connexion moniteur";
+    $("loginTitle").textContent = "Connexion";
     $("loginUser").value = "";
     $("loginPwd").value = "";
     if ($("loginRememberMe")) $("loginRememberMe").checked = true;
@@ -4042,12 +4038,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     }
 
     const role = String(matched.role || "").toLowerCase();
-    if (pendingRole === "instructor" && role !== "instructor" && role !== "admin") {
-      err.textContent = "Ce compte n'a pas les droits moniteur.";
-      show(err, true);
-      return;
-    }
-    if (pendingRole === "staff" && role !== "admin" && role !== "manager") {
+    if (role !== "admin" && role !== "manager" && role !== "instructor") {
       err.textContent = "Ce compte n'a pas les droits nécessaires pour cet espace.";
       show(err, true);
       return;
@@ -4057,9 +4048,10 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     const remember = $("loginRememberMe") ? $("loginRememberMe").checked : false;
     if (remember) saveSession(currentUser); else clearSession();
     closeModal("loginModal");
-    // Un compte administrateur garde toujours la vue complète, quel que soit
-    // le bouton utilisé pour se connecter.
-    switchRole(role === "admin" ? "admin" : (pendingRole === "staff" ? role : "instructor"));
+    // La connexion ne distingue plus moniteur / gestionnaire / administrateur :
+    // on bascule directement sur le rôle réel du compte, tel que connu du serveur ;
+    // les droits propres à chaque rôle restent gérés ailleurs (permissions).
+    switchRole(role);
     toast(`Connecté en tant que ${currentUser.name}.`);
     // Les données chargées avant la connexion étaient filtrées (vue publique) :
     // on les recharge avec les droits du compte, avant toute écriture.
@@ -4144,19 +4136,13 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
     if (role === "manager" && !canUseCatalogSettings() && currentAdminTab === "settings") currentAdminTab = "alerts";
     if (role === "manager" && !canUse("archives") && currentAdminTab === "archives") currentAdminTab = "alerts";
 
-    [["client", "btnRoleClient"], ["instructor", "btnRoleInstructor"]].forEach(([r, id]) => {
-      const btn = $(id);
-      if (!btn) return;
-      btn.classList.toggle("bg-green-700", r === role);
-    });
-    const instBtn = $("btnRoleInstructor");
-    if (instBtn) instBtn.textContent = (currentUser && currentUser.role === "instructor") ? `🪂 ${currentUser.name}` : "🪂 Moniteur";
+    if ($("btnRoleClient")) $("btnRoleClient").classList.toggle("bg-green-700", role === "client");
     const outBtn = $("btnLogout");
     if (outBtn) outBtn.hidden = !currentUser;
     show("btnFaq", isStaffViewer());
     const staffBtn = $("btnRoleStaff");
     if (staffBtn) {
-      const staffActive = role === "admin" || role === "manager";
+      const staffActive = role === "admin" || role === "manager" || role === "instructor";
       staffBtn.classList.toggle("bg-green-700", staffActive);
       staffBtn.textContent = staffActive && currentUser ? `🔑 ${currentUser.name}` : "🔑 Connexion";
     }
@@ -12445,7 +12431,7 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
   /* ------------------------------------------------------------------ */
   // Numéro de version de CE fichier : les applications déjà installées comparent ce numéro
   // à celui du fichier en ligne et se mettent à jour d'elles-mêmes (voir checkForAppUpdate).
-  const APP_VERSION = "2026-12-04.186";
+  const APP_VERSION = "2026-12-04.187";
   // Affichage du numéro de version : V99, puis V1.00 (build 100), V1.01 (build 101)… à partir de 100.
   function vLabel(n) { n = Number(n) || 0; return n >= 100 ? "V" + (n / 100).toFixed(2) : "V" + n; }
   { const vb = document.getElementById("appVersionBadge"); if (vb) vb.textContent = vLabel(APP_VERSION.split(".").pop()); }
@@ -12459,6 +12445,12 @@ Les mots de passe sont hachés (jamais stockés en clair), l'accès aux données
   // aud : "all" (tout le monde) ou "staff" (moniteur, gestionnaire, administrateur).
   // go : action proposée pour essayer tout de suite.
   const CHANGELOG = [
+    { v: 187, title: "Connexion simplifiée : un seul bouton pour le personnel", aud: "all", items: [
+      { icon: "🔑", t: "Un seul bouton « Connexion » pour le personnel", steps: [
+        "Les boutons « Moniteur » et « Connexion » sont fusionnés en un seul bouton « 🔑 Connexion » : il n'y a plus de distinction au moment de se connecter entre moniteur, gestionnaire et administrateur. C'est le compte lui-même, vérifié par le serveur, qui détermine les droits une fois connecté.",
+        "Sans connexion, rien ne change : on peut toujours consulter les voiles disponibles et faire une demande d'emprunt en tant que client (bouton « 👤 Client »)."
+      ] }
+    ] },
     { v: 186, title: "Interrupteur pour la comparaison catalogue, intitulés cliquables, suppression sécurisée", aud: "staff", items: [
       { icon: "🔄", t: "Réglages › activer/désactiver la comparaison boutique en ligne / KebLoc", steps: [
         "Un interrupteur dans Réglages permet d'activer ou de désactiver la comparaison hebdomadaire automatique (texte, stock, prix) introduite la semaine dernière. Désactivée, la carte d'alertes disparaît et aucun email n'est envoyé."
